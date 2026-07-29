@@ -84,6 +84,17 @@ This reference is the canonical compact notation guide for the course. Lessons s
 | \(T_1(a+h;a)=f(a)+\nabla f(a)^Th\) | first-order Taylor model | Local affine approximation built from the value and gradient at \(a\) |
 | \(T_2(a+h;a)=f(a)+\nabla f(a)^Th+\frac12h^TH_f(a)h\) | second-order Taylor model | Local quadratic approximation adding curvature from the Hessian at \(a\) |
 
+## Neural Networks
+
+| Symbol | Name | Meaning |
+|---|---|---|
+| \(z=Wx+b\) | pre-activation | Affine layer output before applying a nonlinear activation |
+| \(a=\phi(z)\) | activation | Coordinatewise result of applying activation rule \(\phi\) to \(z\) |
+| \(\sigma(z)=\frac{1}{1+e^{-z}}\) | sigmoid | Smooth activation mapping a scalar score into \((0,1)\) |
+| \(\operatorname{ReLU}(z)=\max(0,z)\) | rectified linear unit | Activation that preserves positive inputs and maps nonpositive inputs to zero |
+| \(\odot\) | Hadamard product | Elementwise multiplication of matching coordinates |
+| \(\nabla_zL=\nabla_aL\odot\phi'(z)\) | activation backward rule | Incoming sensitivity multiplied coordinatewise by the activation's local derivative |
+
 ## Information Theory
 
 | Symbol | Name | Meaning |

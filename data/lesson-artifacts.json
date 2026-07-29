@@ -236,6 +236,12 @@
     {
       "lesson": 40,
       "chat": "Lesson 40",
+      "transcript": null,
+      "exercise_module": "exercises/lesson-040-perceptrons-and-linear-layers"
+    },
+    {
+      "lesson": 41,
+      "chat": "Lesson 41",
       "transcript": null
     }
   ]

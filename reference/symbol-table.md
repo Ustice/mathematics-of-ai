@@ -31,6 +31,11 @@ This is the canonical external symbol table for recurring notation. Its job is t
 | \(h=x-a\) | Displacement from a Taylor anchor | Local approximation | Lesson 39 | Keep the anchor \(a\) fixed while the nearby target \(x\) varies. |
 | \(T_k(x;a)\) | Degree-k Taylor model of \(f\) near \(a\) | Local approximation | Lesson 39 | The semicolon separates the predicted point from the fixed anchor. |
 | \(R_k(x;a)\) | Taylor remainder | Local approximation | Lesson 39 | Difference \(f(x)-T_k(x;a)\); its local scaling depends on omitted derivatives. |
+| \(z=Wx+b\) | Pre-activation vector | Neural networks | Lesson 40 | Affine scores before applying an activation function. |
+| \(\phi\) | Activation function | Neural networks | Lesson 40 | Scalar rule applied coordinatewise; define the chosen function locally. |
+| \(a=\phi(z)\) | Activation vector | Neural networks | Lesson 40 | Output produced by applying \(\phi\) to each coordinate of \(z\). |
+| \(\sigma(z)\) | Sigmoid activation | Neural networks | Lesson 41 | Distinguish from \(\sigma\) as standard deviation by local context. |
+| \(\odot\) | Hadamard product | Neural networks, optimization | Lesson 29 | Elementwise multiplication of matching coordinates. |
 | \(\eta\) | Learning rate | Optimization | Lesson 26 | Positive scalar controlling gradient descent step size. |
 | \(\Delta \theta\) | Parameter update | Optimization | Lesson 26 | Change added to the current parameters during one step. |
 | \(g_t\) | Gradient estimate at step t | Optimization | Lesson 28 | Often a mini-batch gradient in SGD-style optimizers. |
