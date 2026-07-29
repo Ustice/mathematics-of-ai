@@ -22,9 +22,9 @@ The course is built around a few principles:
 
 ## Current Status
 
-Lessons 1-38 are complete and have canonical MDX Lesson Pages. Source Transcripts remain preserved for Lessons 1-25, and Exercise Artifact Modules exist for Lessons 2-38. Lesson 39 is the active Lesson Page.
+Lessons 1-40 are complete and have canonical MDX Lesson Pages. Source Transcripts remain preserved for Lessons 1-25, and Exercise Artifact Modules exist for Lessons 2-40. Lesson 41 is the active Lesson Page.
 
-The next active topic is **Taylor Series and Local Approximation**, connecting function values, gradients, and Hessians to increasingly accurate local models.
+The next active topic is **Activation Functions**, connecting nonlinear forward geometry to local derivative gates, saturation, and piecewise-affine networks.
 
 Status labels below describe historical curriculum coverage. They do not mark Lesson Pages complete; use the Course Checkpoint for completion and `data/lesson-artifacts.json` for artifact relationships.
 
@@ -300,7 +300,7 @@ This phase formalizes the calculus needed for backpropagation, optimization, and
 
 ## Phase VI — Neural Networks
 
-**Status:** Planned
+**Status:** Active
 
 This phase introduces neural networks as composed differentiable functions trained by optimization.
 

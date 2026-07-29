@@ -1,6 +1,6 @@
 course: Mathematics of AI
 repository: Ustice/mathematics-of-ai
-last_updated: 2026-07-24
+last_updated: 2026-07-29
 current_phase: Neural Networks
 next_topic: Activation Functions
 
@@ -113,8 +113,11 @@ known_learning_notes:
   - Matrix-calculus conventions and differential derivations are secure; reinforce forward-versus-reverse shape labels and complete requested concrete counterexamples even when a general proof is available.
   - Taylor local-model intuition is secure: function value sets height, gradient sets slope, Hessian supplies curvature, and displacement controls approximation error.
   - Reinforce separating first-order from second-order approximations in arithmetic and checking pairwise multiplication and accumulator returns in handwritten TypeScript.
+  - Lesson 40 affine-map geometry, parameter roles, chain-rule derivatives for a scalar unit, and affine-layer composition are secure.
+  - Lesson 40 correction work resolved the concrete forward calculation, reverse-mode gradient order, ReLU dead-unit explanation, and coordinatewise finite-difference verification.
+  - Continue reinforcing explicit m-by-n weight-gradient shape labels and executable assertions around numerical gradient checks; these are implementation refinements rather than conceptual blockers.
 
 artifacts:
-  exercise_artifacts: lessons_2_to_39_available_under_lesson_organized_modules
+  exercise_artifacts: lessons_2_to_40_available_under_lesson_organized_modules
   raw_chatgpt_transcripts: lessons_1_to_25_available_under_lessons_transcripts
   transcript_policy: source_material_until_reviewed

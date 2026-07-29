@@ -159,3 +159,15 @@ This is the canonical short glossary for recurring course vocabulary. Keep entri
 **Second moment estimate:** In Adam, the running average of recent squared gradients, used as per-parameter scale memory.
 
 **Bias correction:** Adam's adjustment for the early shrinkage caused by initializing optimizer moment estimates at zero.
+
+**Pre-activation:** The affine score \(z=Wx+b\) before an activation function is applied.
+
+**Activation function:** A usually nonlinear rule applied to a unit's pre-activation to produce its activation and control local gradient flow.
+
+**Elementwise operation:** An operation applied independently to matching coordinates rather than through matrix multiplication.
+
+**Saturation:** A region where an activation changes very little as its input changes, producing a local derivative near zero.
+
+**Dead ReLU:** A ReLU unit whose pre-activation remains negative for every relevant example, so it outputs zero and receives no gradient-based parameter update through those examples.
+
+**Hadamard product:** Elementwise multiplication of two same-shaped vectors or matrices.

@@ -73,8 +73,8 @@ Milestones are evidence gates, not lesson-order instructions. A milestone should
 
 ### Neural Networks
 
-- [ ] Perceptrons and linear layers introduced in the Lesson 40 page; exercises pending.
-- [ ] Activation functions.
+- [x] Perceptrons and linear layers introduced and reviewed through Lesson 40.
+- [ ] Activation functions introduced in the Lesson 41 page; exercises pending.
 - [ ] Multilayer networks.
 - [ ] Training a small neural network from scratch.
 
@@ -198,4 +198,5 @@ The following lesson transcripts exist under [../lessons/transcripts](../lessons
 - [x] Lesson 37: Chain Rule for Computation Graphs - Lesson Page and reviewed Exercise Artifact Module available.
 - [x] Lesson 38: Matrix Calculus Notation - Lesson Page and reviewed Exercise Artifact Module available.
 - [x] Lesson 39: Taylor Series and Local Approximation - Lesson Page and reviewed Exercise Artifact Module available.
-- [ ] Lesson 40: Perceptrons and Linear Layers - Lesson Page available; exercises pending.
+- [x] Lesson 40: Perceptrons and Linear Layers - Lesson Page and reviewed Exercise Artifact Module available.
+- [ ] Lesson 41: Activation Functions - Lesson Page available; exercises pending.
