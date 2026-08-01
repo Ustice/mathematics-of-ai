@@ -1,0 +1,211 @@
+---
+import { activationKeys, activationPoint, type ActivationKey } from '../lib/activation-functions';
+
+const initialInput = -2;
+const activationLabels = {
+  sigmoid: 'Sigmoid',
+  tanh: 'Tanh',
+  relu: 'ReLU',
+  leakyRelu: 'Leaky ReLU',
+} as const satisfies Record<ActivationKey, string>;
+
+const formatValue = (value: number | null) => (value === null ? 'undefined' : value.toFixed(3));
+---
+
+<section class="lesson-widget activation-widget" data-activation-widget data-initial-input={initialInput}>
+  <div class="widget-copy">
+    <p class="widget-kicker">Interactive comparison</p>
+    <h3>One Pre-activation, Four Different Gates</h3>
+    <p>
+      Move the shared pre-activation <span class="math-text">z</span>. Each marker shows the value sent forward; the readouts show
+      how much of an incoming gradient the local derivative would pass backward.
+    </p>
+  </div>
+
+  <div class="activation-explorer">
+    <div class="activation-control">
+      <label class="range-control">
+        <span>Pre-activation z</span>
+        <strong data-activation-input-value>{initialInput.toFixed(1)}</strong>
+        <input data-activation-input type="range" min="-4" max="4" step="0.1" value={initialInput} />
+      </label>
+      <button class="reset-button" type="button" data-reset-activation>Reset</button>
+    </div>
+
+    <div class="activation-visual">
+      <svg data-activation-svg viewBox="0 0 640 400" role="img" aria-labelledby="activation-widget-title activation-widget-desc">
+        <title id="activation-widget-title">Sigmoid, tanh, ReLU, and leaky ReLU output curves.</title>
+        <desc id="activation-widget-desc">
+          A vertical guide follows the selected pre-activation and marks the corresponding output on each activation curve.
+        </desc>
+        <rect class="widget-plot-bg" x="1" y="1" width="638" height="398" rx="8" />
+        <g class="activation-grid" data-activation-grid></g>
+        <g class="activation-axes">
+          <path data-activation-x-axis />
+          <path data-activation-y-axis />
+          <text x="602" data-activation-x-label>z</text>
+          <text x="348" y="30">phi(z)</text>
+        </g>
+        {
+          activationKeys.map((key) => (
+            <path class={`activation-curve activation-curve-${key}`} data-activation-curve={key} />
+          ))
+        }
+        <line class="activation-guide" data-activation-guide />
+        {
+          activationKeys.map((key) => (
+            <circle class={`activation-marker activation-marker-${key}`} data-activation-marker={key} r="6" />
+          ))
+        }
+      </svg>
+
+      <div class="activation-legend" aria-hidden="true">
+        {
+          activationKeys.map((key) => (
+            <span><i class={`activation-swatch activation-swatch-${key}`}></i>{activationLabels[key]}</span>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="activation-readouts" aria-live="polite">
+    {
+      activationKeys.map((key) => {
+        const point = activationPoint(key, initialInput);
+
+        return (
+          <article class={`activation-readout activation-readout-${key}`}>
+            <h4>{activationLabels[key]}</h4>
+            <dl>
+              <div>
+                <dt>Output</dt>
+                <dd data-activation-output={key}>{formatValue(point.output)}</dd>
+              </div>
+              <div>
+                <dt>Local derivative</dt>
+                <dd data-activation-derivative={key}>{formatValue(point.derivative)}</dd>
+              </div>
+            </dl>
+          </article>
+        );
+      })
+    }
+  </div>
+</section>
+
+<script>
+  import { activationKeys, activationPoint, type ActivationKey } from '../lib/activation-functions';
+
+  type SvgPoint = Readonly<{
+    x: number;
+    y: number;
+  }>;
+
+  const plot = {
+    height: 330,
+    maxInput: 4,
+    maxOutput: 4.5,
+    minInput: -4,
+    minOutput: -1.5,
+    width: 556,
+    x: 54,
+    y: 26,
+  } as const;
+
+  const toSvgPoint = (input: number, output: number): SvgPoint => ({
+    x: plot.x + ((input - plot.minInput) / (plot.maxInput - plot.minInput)) * plot.width,
+    y: plot.y + ((plot.maxOutput - output) / (plot.maxOutput - plot.minOutput)) * plot.height,
+  });
+
+  const sampledInputs = Array.from({ length: 161 }, (_, index) => plot.minInput + index * 0.05);
+
+  const curvePath = (key: ActivationKey) =>
+    sampledInputs
+      .map((input, index) => {
+        const point = toSvgPoint(input, activationPoint(key, input).output);
+
+        return `${index === 0 ? 'M' : 'L'}${point.x.toFixed(2)} ${point.y.toFixed(2)}`;
+      })
+      .join(' ');
+
+  const formatValue = (value: number | null) => (value === null ? 'undefined' : value.toFixed(3));
+
+  const renderActivationWidget = (root: HTMLElement) => {
+    const input = root.querySelector<HTMLInputElement>('[data-activation-input]');
+    const inputValue = root.querySelector<HTMLElement>('[data-activation-input-value]');
+    const guide = root.querySelector<SVGLineElement>('[data-activation-guide]');
+    const grid = root.querySelector<SVGGElement>('[data-activation-grid]');
+    const xAxis = root.querySelector<SVGPathElement>('[data-activation-x-axis]');
+    const yAxis = root.querySelector<SVGPathElement>('[data-activation-y-axis]');
+    const xLabel = root.querySelector<SVGTextElement>('[data-activation-x-label]');
+
+    if (!input || !inputValue || !guide || !grid || !xAxis || !yAxis || !xLabel) {
+      return;
+    }
+
+    const origin = toSvgPoint(0, 0);
+    xAxis.setAttribute('d', `M${plot.x} ${origin.y}H${plot.x + plot.width}`);
+    yAxis.setAttribute('d', `M${origin.x} ${plot.y + plot.height}V${plot.y}`);
+    xLabel.setAttribute('y', String(origin.y + 24));
+
+    grid.innerHTML = [-4, -2, 0, 2, 4]
+      .flatMap((value) => {
+        const xPoint = toSvgPoint(value, 0);
+        const yPoint = toSvgPoint(0, value);
+
+        return [
+          `<line x1="${xPoint.x}" x2="${xPoint.x}" y1="${plot.y}" y2="${plot.y + plot.height}" />`,
+          `<text x="${xPoint.x}" y="382">${value}</text>`,
+          value >= 0
+            ? `<line x1="${plot.x}" x2="${plot.x + plot.width}" y1="${yPoint.y}" y2="${yPoint.y}" />`
+            : '',
+          value > 0 ? `<text x="34" y="${yPoint.y + 4}">${value}</text>` : '',
+        ];
+      })
+      .join('');
+
+    activationKeys.map((key) =>
+      root.querySelector<SVGPathElement>(`[data-activation-curve="${key}"]`)?.setAttribute('d', curvePath(key)),
+    );
+
+    const update = () => {
+      const selectedInput = Number(input.value);
+      const guidePoint = toSvgPoint(selectedInput, 0);
+
+      inputValue.textContent = selectedInput.toFixed(1);
+      guide.setAttribute('x1', String(guidePoint.x));
+      guide.setAttribute('x2', String(guidePoint.x));
+      guide.setAttribute('y1', String(plot.y));
+      guide.setAttribute('y2', String(plot.y + plot.height));
+
+      activationKeys.map((key) => {
+        const point = activationPoint(key, selectedInput);
+        const markerPoint = toSvgPoint(selectedInput, point.output);
+        const marker = root.querySelector<SVGCircleElement>(`[data-activation-marker="${key}"]`);
+        const output = root.querySelector<HTMLElement>(`[data-activation-output="${key}"]`);
+        const derivative = root.querySelector<HTMLElement>(`[data-activation-derivative="${key}"]`);
+
+        marker?.setAttribute('cx', String(markerPoint.x));
+        marker?.setAttribute('cy', String(markerPoint.y));
+
+        if (output) {
+          output.textContent = formatValue(point.output);
+        }
+
+        if (derivative) {
+          derivative.textContent = formatValue(point.derivative);
+        }
+      });
+    };
+
+    input.addEventListener('input', update);
+    root.querySelector<HTMLButtonElement>('[data-reset-activation]')?.addEventListener('click', () => {
+      input.value = root.dataset.initialInput ?? '-2';
+      update();
+    });
+    update();
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-activation-widget]').forEach(renderActivationWidget);
+</script>
