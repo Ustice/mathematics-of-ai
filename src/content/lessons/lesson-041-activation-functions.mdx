@@ -27,9 +27,12 @@ symbols:
     meaning: "Sigmoid activation function."
   - symbol: "odot"
     meaning: "Elementwise multiplication of matching coordinates."
-widgets: []
+widgets:
+  - "activation-functions-comparison-widget"
 title: "Activation Functions"
 ---
+
+import ActivationFunctionsWidget from '../../components/ActivationFunctionsWidget.astro';
 
 ## Goal
 
@@ -503,6 +506,10 @@ many affine regions
 ```
 
 ## Comparing Common Activations
+
+The same pre-activation can produce very different forward values and backward signals. Move one shared input through all four functions before compressing the differences into the table.
+
+<ActivationFunctionsWidget />
 
 | Activation | Output range | Derivative behavior | Main tradeoff |
 | --- | --- | --- | --- |

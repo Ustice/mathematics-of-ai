@@ -40,7 +40,8 @@ Treat old transcripts as raw reference material and optimize for a repeatable fo
    - Include a local symbol table whenever new notation appears.
    - Prefer small, concrete derivations over long formula walls.
    - Add explicit prerequisite links to prior raw or polished lessons.
-   - Mark opportunities for widgets instead of forcing every concept to be interactive.
+   - Run an interaction-opportunity pass for every forward lesson. Identify any relationship, parameter sensitivity, or misconception that direct manipulation would reveal more clearly than prose alone.
+   - When interaction materially clarifies the math, use `moa-build-widget` to add one focused widget. Otherwise keep the lesson static; do not add novelty interactions.
 
 5. Wire artifacts.
    - Discover the current Exercise Artifact Module convention from existing `exercise_module` entries in `data/lesson-artifacts.json`.
